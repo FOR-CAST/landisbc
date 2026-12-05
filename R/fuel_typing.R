@@ -40,8 +40,7 @@ get_vri_for_fuel_typing <- function(study_area) {
     dplyr::select(dplyr::any_of(bcwsft::bcwsft_input_columns)) |>
     bcdata::collect() |>
     sf::st_transform(sf::st_crs(study_area)) |>
-    sf::st_set_agr("constant") |>
-    sf::st_crop(study_area)
+    spatialutils::clip_to_polygon(study_area)
 }
 
 #' Run the bcwsft R port over a VRI sf and attach the assigned FBP fuel type

@@ -76,9 +76,8 @@ get_bc_burn_severity_polys <- function(scope_polys, fire_years, years_per_reques
 
   do.call(rbind, parts) |>
     sf::st_transform(sf::st_crs(scope_polys)) |>
-    sf::st_set_agr("constant") |>
-    sf::st_crop(scope_polys) |>
-    dplyr::mutate(BURN_SEVERITY_RATING = as.factor(BURN_SEVERITY_RATING))
+    dplyr::mutate(BURN_SEVERITY_RATING = as.factor(BURN_SEVERITY_RATING)) |>
+    spatialutils::clip_to_polygon(scope_polys)
 }
 
 #' First fire year with BC Fire Burn Severity coverage

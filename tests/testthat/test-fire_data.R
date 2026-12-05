@@ -40,6 +40,22 @@ test_that("prep_fuel_types_rast() requires a factor FUEL_TYPE_CD", {
   expect_snapshot(prep_fuel_types_rast(ft, NULL, make_sa(), rtm), error = TRUE)
 })
 
+test_that("prep_fuel_types_rast() keeps the cells whose centre lies in the study area", {
+  rtm <- make_rtm() ## 4 x 4 cells of 120 m
+  ft <- sf::st_sf(
+    FUEL_TYPE_CD = factor("C-3"),
+    geometry = sf::st_sfc(
+      sf::st_polygon(list(rbind(c(0, 0), c(480, 0), c(480, 480), c(0, 480), c(0, 0)))),
+      crs = 3005
+    )
+  )
+  ## The study area reaches 50 m into the right column: it touches those four cells, but their
+  ## centres (x = 420) lie outside it.
+  sa <- terra::vect("POLYGON ((0 0, 410 0, 410 480, 0 480, 0 0))", crs = "EPSG:3005")
+  r <- prep_fuel_types_rast(ft, NULL, sa, rtm)
+  expect_equal(sum(!is.na(terra::values(r))), 12)
+})
+
 test_that("fuel_types_distribution() scales counts by cell area in hectares", {
   rtm <- make_rtm() ## 120 m cells -> 1.44 ha each
   ft <- sf::st_sf(

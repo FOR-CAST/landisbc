@@ -1,3 +1,8 @@
+# landisbc (development version)
+
+* `get_fuel_types()`, `get_bc_burn_severity_polys()` and `get_vri_for_fuel_typing()` clip what they fetch to the study area's polygon (`spatialutils::clip_to_polygon()`), not to its bounding box: `sf::st_crop()` kept the features in the box's corners outside an irregular area. The burn-severity class fractions therefore come only from polygons inside the fire regions they describe, as the CanLaBS thresholds already did. `get_fuel_types()` sets its factor levels before the clip, so the raster codes stay those of every fetched type. New dependency: spatialutils (>= 0.0.3).
+* `prep_fuel_types_rast()` keeps the cells whose centre lies in the study area. `terra::crop(mask = TRUE)` masks with `touches = TRUE`, which kept a rim of cells whose centres lie outside it, so areas summed from the raster (`fuel_types_distribution()`) included them.
+
 # landisbc 0.0.23
 
 * `get_canlabs_dnbr()` drops fire years that CanLaBS v2 does not cover (new `CANLABS_V2_YEARS`, 1985-2024) before masking to the caller's NBAC perimeters, with a message saying how many, and stops when none is left. It used to keep every perimeter of every requested year. A perimeter from an uncovered year still holds dNBR wherever a covered fire later burned the same ground, so that later fire's severity was counted as the earlier fire's. Over one BC natural-resource district and a 1971-2000 window this was about 13% of the burned area scored, from perimeters of 1973, 1982 and 1983.

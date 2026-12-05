@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">landisbc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.23</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.24</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,13 @@
       <small>Source: <a href="https://github.com/FOR-CAST/landisbc/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.24" id="landisbc-0024">landisbc 0.0.24<a class="anchor" aria-label="anchor" href="#landisbc-0024"></a></h2>
+<ul><li>
+<code><a href="../reference/get_fuel_types.html">get_fuel_types()</a></code>, <code><a href="../reference/get_bc_burn_severity_polys.html">get_bc_burn_severity_polys()</a></code> and <code><a href="../reference/get_vri_for_fuel_typing.html">get_vri_for_fuel_typing()</a></code> clip what they fetch to the study area’s polygon (<code><a href="https://for-cast.github.io/spatialutils/reference/clip_to_polygon.html" class="external-link">spatialutils::clip_to_polygon()</a></code>), not to its bounding box: <code><a href="https://r-spatial.github.io/sf/reference/st_crop.html" class="external-link">sf::st_crop()</a></code> kept the features in the box’s corners outside an irregular area. The burn-severity class fractions therefore come only from polygons inside the fire regions they describe, as the CanLaBS thresholds already did. <code><a href="../reference/get_fuel_types.html">get_fuel_types()</a></code> sets its factor levels before the clip, so the raster codes stay those of every fetched type. New dependency: spatialutils (&gt;= 0.0.3).</li>
+<li>
+<code><a href="../reference/prep_fuel_types_rast.html">prep_fuel_types_rast()</a></code> keeps the cells whose centre lies in the study area. <code>terra::crop(mask = TRUE)</code> masks with <code>touches = TRUE</code>, which kept a rim of cells whose centres lie outside it, so areas summed from the raster (<code><a href="../reference/fuel_types_distribution.html">fuel_types_distribution()</a></code>) included them.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.23" id="landisbc-0023">landisbc 0.0.23<a class="anchor" aria-label="anchor" href="#landisbc-0023"></a></h2>
 <ul><li>

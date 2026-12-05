@@ -1,5 +1,29 @@
 # Changelog
 
+## landisbc 0.0.24
+
+- [`get_fuel_types()`](https://for-cast.github.io/landisbc/reference/get_fuel_types.md),
+  [`get_bc_burn_severity_polys()`](https://for-cast.github.io/landisbc/reference/get_bc_burn_severity_polys.md)
+  and
+  [`get_vri_for_fuel_typing()`](https://for-cast.github.io/landisbc/reference/get_vri_for_fuel_typing.md)
+  clip what they fetch to the study area’s polygon
+  ([`spatialutils::clip_to_polygon()`](https://for-cast.github.io/spatialutils/reference/clip_to_polygon.html)),
+  not to its bounding box:
+  [`sf::st_crop()`](https://r-spatial.github.io/sf/reference/st_crop.html)
+  kept the features in the box’s corners outside an irregular area. The
+  burn-severity class fractions therefore come only from polygons inside
+  the fire regions they describe, as the CanLaBS thresholds already did.
+  [`get_fuel_types()`](https://for-cast.github.io/landisbc/reference/get_fuel_types.md)
+  sets its factor levels before the clip, so the raster codes stay those
+  of every fetched type. New dependency: spatialutils (\>= 0.0.3).
+- [`prep_fuel_types_rast()`](https://for-cast.github.io/landisbc/reference/prep_fuel_types_rast.md)
+  keeps the cells whose centre lies in the study area.
+  `terra::crop(mask = TRUE)` masks with `touches = TRUE`, which kept a
+  rim of cells whose centres lie outside it, so areas summed from the
+  raster
+  ([`fuel_types_distribution()`](https://for-cast.github.io/landisbc/reference/fuel_types_distribution.md))
+  included them.
+
 ## landisbc 0.0.23
 
 - [`get_canlabs_dnbr()`](https://for-cast.github.io/landisbc/reference/get_canlabs_dnbr.md)

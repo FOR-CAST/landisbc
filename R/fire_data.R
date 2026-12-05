@@ -236,9 +236,10 @@ get_fuel_types <- function(study_area) {
     dplyr::select(FUEL_TYPE_CD, PERCENT_CONIFER, M1_2_PERCENT_CONIFER, PERCENT_DEAD_FIR) |>
     bcdata::collect() |>
     sf::st_transform(sf::st_crs(study_area)) |>
-    sf::st_set_agr("constant") |>
-    sf::st_crop(study_area) |>
-    dplyr::mutate(FUEL_TYPE_CD = as.factor(FUEL_TYPE_CD))
+    ## Levels from every fetched feature, before the clip, so a type that lies only outside the
+    ## area cannot renumber the raster codes of the others.
+    dplyr::mutate(FUEL_TYPE_CD = as.factor(FUEL_TYPE_CD)) |>
+    spatialutils::clip_to_polygon(study_area)
 }
 
 #' Rasterise the most-recent stand-replacing disturbance to the rasterToMatch
@@ -291,7 +292,11 @@ prep_fuel_types_rast <- function(fuel_types, recent_disturb, study_area, rtm) {
   ## terra::rasterize() does not reproject -- align the polygons + mask to the rasterToMatch CRS.
   v <- terra::project(terra::vect(fuel_types), terra::crs(rtm))
   study_area <- terra::project(study_area, terra::crs(rtm))
-  r <- terra::rasterize(v, rtm, field = "FUEL_TYPE_CD") |> terra::crop(study_area, mask = TRUE)
+  ## Cells whose centre lies in the study area, the rule the grid itself is built by: `crop(mask =
+  ## TRUE)` masks with touches = TRUE, which kept a rim of cells whose centres lie outside it.
+  r <- terra::rasterize(v, rtm, field = "FUEL_TYPE_CD") |>
+    terra::crop(study_area) |>
+    terra::mask(study_area, touches = FALSE)
   if (!is.null(recent_disturb)) {
     r <- terra::mask(r, recent_disturb, inverse = TRUE)
   }

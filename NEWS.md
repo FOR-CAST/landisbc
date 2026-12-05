@@ -1,4 +1,4 @@
-# landisbc (development version)
+# landisbc 0.0.24
 
 * `get_fuel_types()`, `get_bc_burn_severity_polys()` and `get_vri_for_fuel_typing()` clip what they fetch to the study area's polygon (`spatialutils::clip_to_polygon()`), not to its bounding box: `sf::st_crop()` kept the features in the box's corners outside an irregular area. The burn-severity class fractions therefore come only from polygons inside the fire regions they describe, as the CanLaBS thresholds already did. `get_fuel_types()` sets its factor levels before the clip, so the raster codes stay those of every fetched type. New dependency: spatialutils (>= 0.0.3).
 * `prep_fuel_types_rast()` keeps the cells whose centre lies in the study area. `terra::crop(mask = TRUE)` masks with `touches = TRUE`, which kept a rim of cells whose centres lie outside it, so areas summed from the raster (`fuel_types_distribution()`) included them.

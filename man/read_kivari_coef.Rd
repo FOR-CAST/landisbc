@@ -11,6 +11,7 @@ read_kivari_coef(path)
 }
 \value{
 A tibble with \code{species_group} and the five component factors.
+Stops when a row has a different number of fields from the header.
 }
 \description{
 Subalpine and amabilis fir share one coefficient set, stored as \code{Ba_Bl}.

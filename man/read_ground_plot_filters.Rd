@@ -10,7 +10,8 @@ read_ground_plot_filters(path)
 \item{path}{Character. Path to \code{ground_plot_filters.csv}.}
 }
 \value{
-A tibble, one row per species.
+A tibble, one row per species. Stops when a row has a different number
+of fields from the header.
 }
 \description{
 Which ground plots are admissible evidence for a species is a per-species

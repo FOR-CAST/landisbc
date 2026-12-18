@@ -452,9 +452,11 @@ faib_leading_species_percent <- function(x) {
 #'
 #' @param path Character. Path to `ground_plot_filters.csv`.
 #'
-#' @return A tibble, one row per species.
+#' @return A tibble, one row per species. Stops when a row has a different number
+#'   of fields from the header.
 #' @export
 read_ground_plot_filters <- function(path) {
+  .check_csv_fields(path)
   out <- utils::read.csv(path, stringsAsFactors = FALSE) |>
     tibble::as_tibble() |>
     dplyr::mutate(dplyr::across(dplyr::any_of("min_leading_pct"), as.integer))

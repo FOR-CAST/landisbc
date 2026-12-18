@@ -11,6 +11,7 @@ read_tipsy_curves(path)
 }
 \value{
 A tibble with \code{series_id}, \code{species}, \code{bec_group}, \code{age}, \code{value}.
+Stops when a row has a different number of fields from the header.
 }
 \description{
 Values are Mg C ha^-1; see the units note in

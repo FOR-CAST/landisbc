@@ -246,3 +246,17 @@ test_that("include_leading restricts which raw codes count for a modelled specie
   filters$include_leading <- NA_character_
   expect_equal(nrow(filter_ground_plot_obs(obs, "At", filters)), 4L)
 })
+
+test_that("read_ground_plot_filters() stops on a row with the wrong number of fields", {
+  path <- withr::local_tempfile(fileext = ".csv")
+  header <- "species,include_leading,bec_zone,exclude_tsa,exclude_bec_label,min_leading_pct,note"
+  writeLines(c(header, "Hw,HW,ICH,,,50,ok", "Sx,SS;SW,ICH,,30,\"one field short\""), path)
+  expect_error(
+    read_ground_plot_filters(path),
+    "the header has 7 fields, but the row ending on line 3 has 6"
+  )
+  writeLines(c(header, "Hw,HW,ICH,,,50,ok", "Sx,SS;SW,ICH,,,30,\"a note,\nover two lines\""), path)
+  f <- read_ground_plot_filters(path)
+  expect_identical(f$min_leading_pct, c(50L, 30L))
+  expect_true(is.na(f$exclude_bec_label[2]) || !nzchar(f$exclude_bec_label[2]))
+})

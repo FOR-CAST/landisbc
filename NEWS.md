@@ -1,5 +1,7 @@
 # landisbc (development version)
 
+* `read_ground_plot_filters()`, `read_tipsy_curves()`, `read_tipsy_series()` and `read_kivari_coef()` stop when a row has a different number of fields from the header, naming the line. `read.csv()` pads a short row with blanks without a warning, so a row one comma short was read with its values in the wrong columns: in one project the spruce row's minimum leading share was read as an excluded BEC label for four months, and the only sign was a coercion warning that named no row.
+
 # landisbc 0.0.24
 
 * `get_fuel_types()`, `get_bc_burn_severity_polys()` and `get_vri_for_fuel_typing()` clip what they fetch to the study area's polygon (`spatialutils::clip_to_polygon()`), not to its bounding box: `sf::st_crop()` kept the features in the box's corners outside an irregular area. The burn-severity class fractions therefore come only from polygons inside the fire regions they describe, as the CanLaBS thresholds already did. `get_fuel_types()` sets its factor levels before the clip, so the raster codes stay those of every fetched type. New dependency: spatialutils (>= 0.0.3).

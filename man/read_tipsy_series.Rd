@@ -11,6 +11,7 @@ read_tipsy_series(path)
 }
 \value{
 A tibble, one row per series.
+Stops when a row has a different number of fields from the header.
 }
 \description{
 Read the TIPSY per-series metadata

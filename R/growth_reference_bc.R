@@ -1,6 +1,37 @@
+## Stops when a line of a hand-maintained table has a different number of fields from its
+## header. `read.csv()` pads a short row with blanks, so a row one comma short reads without
+## complaint, its values shifted into the wrong columns. A quoted field may span lines:
+## `count.fields()` gives NA for the lines a record starts on and counts it on its last, so the
+## header's width is the first count that is not NA, and a row is named by the line it ends on. Blank lines count 0 and are skipped here,
+## not by `count.fields()`, so the positions are the file's line numbers.
+.check_csv_fields <- function(path) {
+  n <- utils::count.fields(
+    path,
+    sep = ",",
+    quote = "\"",
+    comment.char = "",
+    blank.lines.skip = FALSE
+  )
+  width <- n[!is.na(n) & n > 0L][1L]
+  bad <- which(!is.na(n) & n > 0L & n != width)
+  if (length(bad) > 0L) {
+    stop(
+      basename(path),
+      ": the header has ",
+      width,
+      " fields, but the row ending on line ",
+      paste0(bad, " has ", n[bad], collapse = ", the row ending on line "),
+      ".",
+      call. = FALSE
+    )
+  }
+  invisible(path)
+}
+
 ## Internal typed-CSV reader, so the reference tables coerce their numeric
 ## columns without the caller having to.
 .read_typed_csv <- function(path, integer = character(0), numeric = character(0)) {
+  .check_csv_fields(path)
   utils::read.csv(path, stringsAsFactors = FALSE) |>
     tibble::as_tibble() |>
     dplyr::mutate(
@@ -17,6 +48,7 @@
 #' @param path Character. Path to `tipsy_curves.csv`.
 #'
 #' @return A tibble with `series_id`, `species`, `bec_group`, `age`, `value`.
+#'   Stops when a row has a different number of fields from the header.
 #' @export
 read_tipsy_curves <- function(path) {
   .read_typed_csv(path, integer = "age", numeric = "value") |>
@@ -28,6 +60,7 @@ read_tipsy_curves <- function(path) {
 #' @param path Character. Path to `tipsy_series.csv`.
 #'
 #' @return A tibble, one row per series.
+#'   Stops when a row has a different number of fields from the header.
 #' @export
 read_tipsy_series <- function(path) {
   .read_typed_csv(path, integer = "planting_sph", numeric = "site_index") |>
@@ -41,6 +74,7 @@ read_tipsy_series <- function(path) {
 #' @param path Character. Path to `kivari_volume_to_biomass.csv`.
 #'
 #' @return A tibble with `species_group` and the five component factors.
+#'   Stops when a row has a different number of fields from the header.
 #' @export
 read_kivari_coef <- function(path) {
   .read_typed_csv(path, numeric = c("bole", "branches", "bark", "foliage", "total")) |>

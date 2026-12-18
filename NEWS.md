@@ -1,3 +1,5 @@
+# landisbc (development version)
+
 # landisbc 0.0.25
 
 * `read_ground_plot_filters()`, `read_tipsy_curves()`, `read_tipsy_series()` and `read_kivari_coef()` stop when a row has a different number of fields from the header, naming the line. `read.csv()` pads a short row with blanks without a warning, so a row one comma short was read with its values in the wrong columns: in one project the spruce row's minimum leading share was read as an excluded BEC label for four months, and the only sign was a coercion warning that named no row.

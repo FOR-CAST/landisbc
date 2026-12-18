@@ -16,4 +16,5 @@ read_kivari_coef(path)
 
 ## Value
 
-A tibble with `species_group` and the five component factors.
+A tibble with `species_group` and the five component factors. Stops when
+a row has a different number of fields from the header.

@@ -22,4 +22,5 @@ read_ground_plot_filters(path)
 
 ## Value
 
-A tibble, one row per species.
+A tibble, one row per species. Stops when a row has a different number
+of fields from the header.

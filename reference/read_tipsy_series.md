@@ -16,4 +16,5 @@ read_tipsy_series(path)
 
 ## Value
 
-A tibble, one row per series.
+A tibble, one row per series. Stops when a row has a different number of
+fields from the header.

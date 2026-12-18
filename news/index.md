@@ -1,5 +1,20 @@
 # Changelog
 
+## landisbc 0.0.25
+
+- [`read_ground_plot_filters()`](https://for-cast.github.io/landisbc/reference/read_ground_plot_filters.md),
+  [`read_tipsy_curves()`](https://for-cast.github.io/landisbc/reference/read_tipsy_curves.md),
+  [`read_tipsy_series()`](https://for-cast.github.io/landisbc/reference/read_tipsy_series.md)
+  and
+  [`read_kivari_coef()`](https://for-cast.github.io/landisbc/reference/read_kivari_coef.md)
+  stop when a row has a different number of fields from the header,
+  naming the line.
+  [`read.csv()`](https://rdrr.io/r/utils/read.table.html) pads a short
+  row with blanks without a warning, so a row one comma short was read
+  with its values in the wrong columns: in one project the spruce row’s
+  minimum leading share was read as an excluded BEC label for four
+  months, and the only sign was a coercion warning that named no row.
+
 ## landisbc 0.0.24
 
 - [`get_fuel_types()`](https://for-cast.github.io/landisbc/reference/get_fuel_types.md),

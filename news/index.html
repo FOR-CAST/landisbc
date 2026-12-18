@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">landisbc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.24</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.25</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,11 @@
       <small>Source: <a href="https://github.com/FOR-CAST/landisbc/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.25" id="landisbc-0025">landisbc 0.0.25<a class="anchor" aria-label="anchor" href="#landisbc-0025"></a></h2>
+<ul><li>
+<code><a href="../reference/read_ground_plot_filters.html">read_ground_plot_filters()</a></code>, <code><a href="../reference/read_tipsy_curves.html">read_tipsy_curves()</a></code>, <code><a href="../reference/read_tipsy_series.html">read_tipsy_series()</a></code> and <code><a href="../reference/read_kivari_coef.html">read_kivari_coef()</a></code> stop when a row has a different number of fields from the header, naming the line. <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv()</a></code> pads a short row with blanks without a warning, so a row one comma short was read with its values in the wrong columns: in one project the spruce row’s minimum leading share was read as an excluded BEC label for four months, and the only sign was a coercion warning that named no row.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.24" id="landisbc-0024">landisbc 0.0.24<a class="anchor" aria-label="anchor" href="#landisbc-0024"></a></h2>
 <ul><li>
